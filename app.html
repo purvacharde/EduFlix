@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+    />
+    <title>Eduflix</title>
+    <style>
+      .video-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 9999;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(10px);
+      }
+
+      .video-container {
+        position: relative;
+        width: 80%;
+        max-width: 1200px;
+        transition: all 0.3s ease;
+      }
+
+      #mainVideo {
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .video-controls {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .control-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .control-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .speed-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 5px;
+        border-radius: 5px;
+      }
+
+      @media (max-width: 768px) {
+        .video-container {
+          width: 95%;
+        }
+        .video-controls {
+          top: -50px;
+        }
+      }
+    </style>
+ </head>
+
+  <body>
+    <div class="video-overlay" id="videoOverlay">
+      <div class="video-container">
+        <video id="mainVideo" controls>
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-controls">
+          <button onclick="toggleFullScreen()" class="control-btn">
+            <i class="fas fa-expand"></i>
+          </button>
+          <select class="speed-control" onchange="changeSpeed(this.value)">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+          <button class="control-btn close-btn" onclick="closeVideo()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <div class="navbar-container">
+        <div class="logo-container">
+          <h1 class="logo">Eduflix</h1>
+        </div>
+        <div class="menu-container">
+          <ul class="menu-list">
+            <li class="menu-list-item active">
+              <a href="./app.html" class="home1">Home</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./1st.html">1st year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./2ndsem.html">2nd year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./3ed sem.html">3rd year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./4th sem.html">4th year</a>
+            </li>
+          </ul>
+        </div>
+        <div class="profile-container">
+          <a href="/COLLEGE MINI PROJECT/login.html"><img class="profile-picture" src="images/profile.jpg" alt="" /></a>
+          <div class="profile-text-container">
+            <span class="profile-text">Profile</span>
+            <i class="fas fa-caret-down"></i>
+          </div>
+          <div class="toggle">
+            <i class="fas fa-moon toggle-icon"></i>
+            <i class="fas fa-sun toggle-icon"></i>
+            <div class="toggle-ball"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <i class="left-menu-icon fas fa-search"></i>
+      <i class="left-menu-icon fas fa-home"></i>
+      <i class="left-menu-icon fas fa-users"></i>
+      <i class="left-menu-icon fas fa-bookmark"></i>
+      <i class="left-menu-icon fas fa-tv"></i>
+      <i class="left-menu-icon fas fa-hourglass-start"></i>
+      <i class="left-menu-icon fas fa-shopping-cart"></i>
+    </div>
+    <div class="container">
+      <div class="content-container">
+        <div
+          class="featured-content"
+          style="
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515),
+              url('images/cover6.jpg');
+          "
+        >
+          <p class="featured-desc"></p>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">C</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c1.jpg" alt="" />
+                <span class="movie-list-item-title">Introduction</span>
+                <p class="movie-list-item-desc">
+                  C Programming tutorial for beginners
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video=""
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c2.jpg" alt="" />
+                <span class="movie-list-item-title">Installation</span>
+                <p class="movie-list-item-desc">
+                  C Programming tutorial for beginners
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/c-install.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c3.jpg" alt="" />
+                <span class="movie-list-item-title">Comments</span>
+                <p class="movie-list-item-desc">
+                  C Programming tutorial for beginners
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/c-comments.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c4.jpg" alt="" />
+                <span class="movie-list-item-title">Indentation</span>
+                <p class="movie-list-item-desc">
+                  C Programming tutorial for beginners
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/c-indentation.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c5.jpg" alt="" />
+                <span class="movie-list-item-title">Auto Run</span>
+                <p class="movie-list-item-desc">
+                  C Programming tutorial for beginners
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/c-autorun.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c6.jpg" alt="" />
+                <span class="movie-list-item-title">Data Type</span>
+                <p class="movie-list-item-desc">
+                  C Programming tutorial for beginners
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/c-datatypes.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">C++</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c+1.jpg" alt="" />
+                <span class="movie-list-item-title">Installation</span>
+                <p class="movie-list-item-desc">Install C++ & NetBeans</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/cpp-install.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c+2.jpg" alt="" />
+                <span class="movie-list-item-title">Setup</span>
+                <p class="movie-list-item-desc">Setup Visual Studio Code</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/cpp-setup.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c+3.jpg" alt="" />
+                <span class="movie-list-item-title">Array</span>
+                <p class="movie-list-item-desc">Array, Conditional array</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/cpp-arrays.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c+4.jpg" alt="" />
+                <span class="movie-list-item-title">Pointer</span>
+                <p class="movie-list-item-desc">Pointers and functions</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/cpp-pointers.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c+5.jpg" alt="" />
+                <span class="movie-list-item-title">Exception</span>
+                <p class="movie-list-item-desc">Exception handling</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/cpp-exceptions.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/c+6.jpg" alt="" />
+                <span class="movie-list-item-title">String</span>
+                <p class="movie-list-item-desc">Strings & Math operations</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/cpp-strings.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+        <div
+          class="featured-content"
+          style="
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515),
+              url('images/a1.jpg');
+          "
+        ></div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">Python</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/py1.jpg" alt="" />
+                <span class="movie-list-item-title">Introduction</span>
+                <p class="movie-list-item-desc">What is Python?</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/py-intro.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/py2.jpg" alt="" />
+                <span class="movie-list-item-title">Installation</span>
+                <p class="movie-list-item-desc">Install Python on Windows</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/py-install.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/py3.jpg" alt="" />
+                <span class="movie-list-item-title">Comments</span>
+                <p class="movie-list-item-desc">Python comments syntax</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/py-comments.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/py4.jpg" alt="" />
+                <span class="movie-list-item-title">Variables</span>
+                <p class="movie-list-item-desc">Variables in Python</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/py-variables.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/py5.jpg" alt="" />
+                <span class="movie-list-item-title">Strings</span>
+                <p class="movie-list-item-desc">String manipulation</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/py-strings.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/py6.jpg" alt="" />
+                <span class="movie-list-item-title">Escape</span>
+                <p class="movie-list-item-desc">Escape sequences</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/py-escape.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">Java</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/j1.jpg" alt="" />
+                <span class="movie-list-item-title">Introduction</span>
+                <p class="movie-list-item-desc">What is Java?</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/java-intro.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/j2.jpg" alt="" />
+                <span class="movie-list-item-title">Installation</span>
+                <p class="movie-list-item-desc">Install Java on Windows</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/java-install.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/j4.jpg" alt="" />
+                <span class="movie-list-item-title">Program</span>
+                <p class="movie-list-item-desc">Programming basics</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/java-basics.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/j3.jpg" alt="" />
+                <span class="movie-list-item-title">Anatomy</span>
+                <p class="movie-list-item-desc">Java program structure</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/java-anatomy.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/j6.jpg" alt="" />
+                <span class="movie-list-item-title">Messages</span>
+                <p class="movie-list-item-desc">Displaying messages</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/java-messages.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/j5.jpg" alt="" />
+                <span class="movie-list-item-title">Environment</span>
+                <p class="movie-list-item-desc">Configuring Java IDE</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/app/java-environment.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      function playVideo(button) {
+        const videoPath = button.getAttribute("data-video");
+        const videoOverlay = document.getElementById("videoOverlay");
+        const videoPlayer = document.getElementById("mainVideo");
+
+        videoPlayer.src = videoPath;
+        videoOverlay.style.display = "flex";
+        videoPlayer.play();
+      }
+
+      function closeVideo() {
+        const videoOverlay = document.getElementById("videoOverlay");
+        const videoPlayer = document.getElementById("mainVideo");
+
+        videoPlayer.pause();
+        videoOverlay.style.display = "none";
+      }
+
+      function toggleFullScreen() {
+        const videoContainer = document.querySelector(".video-container");
+        if (!document.fullscreenElement) {
+          videoContainer.requestFullscreen().catch((err) => {
+            alert(
+              `Error attempting to enable full-screen mode: ${err.message}`
+            );
+          });
+        } else {
+          document.exitFullscreen();
+        }
+      }
+
+      function changeSpeed(speed) {
+        document.getElementById("mainVideo").playbackRate = speed;
+      }
+
+      document
+        .getElementById("videoOverlay")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeVideo();
+        });
+    </script>
+  </body>
+</html>

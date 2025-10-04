@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eduflix — Login</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:rgba(15,23,36,0.85);
+      --muted:#9aa4b2;
+      --accent:#7c3aed;
+      --radius:14px;
+      font-family: 'Inter', sans-serif;
+    }
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #06070a 0%, #071028 100%);
+      color:#e6eef8;
+      display:flex;align-items:center;justify-content:center;
+      min-height:100vh;
+      padding:20px;
+    }
+    .card{
+      background:var(--card);
+      backdrop-filter: blur(12px);
+      border-radius:18px;
+      padding:36px 28px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.6);
+      width:100%;max-width:420px;
+      animation: fadeIn 0.8s ease;
+    }
+    @keyframes fadeIn {from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    .logo{
+      text-align:center;
+      font-size:28px;
+      font-weight:700;
+      margin-bottom:20px;
+      color:#fff;
+    }
+    h2{text-align:center;margin:0 0 20px 0;}
+    form{display:flex;flex-direction:column;gap:15px}
+    label{font-size:13px;color:var(--muted)}
+    .input-group{position:relative}
+    input{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:12px 14px;
+      border-radius:10px;
+      color:inherit;
+      font-size:15px;
+      width:100%;
+    }
+    input:focus{
+      outline:none;
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(124,58,237,0.2);
+    }
+    .toggle-pw{
+      position:absolute;
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+      background:none;
+      border:none;
+      color:#9aa4b2;
+      cursor:pointer;
+      font-size:14px;
+    }
+    .btn{
+      padding:12px 14px;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      transition: all 0.3s ease;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent), #5b21b6);
+      color:white;
+    }
+    .btn-primary:hover{
+      transform: translateY(-2px);
+      box-shadow:0 8px 20px rgba(124,58,237,0.4);
+    }
+    .muted{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
+    .link{color:var(--accent);text-decoration:none;font-weight:500}
+    .link:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <section class="card">
+    <div class="logo">Eduflix</div>
+    <h2>Welcome Back</h2>
+    <form>
+      <div>
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" placeholder="you@domain.com" required />
+      </div>
+      <div class="input-group">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" placeholder="Enter password" required />
+        <button type="button" class="toggle-pw" onclick="togglePassword()">Show</button>
+      </div>
+      <button class="btn btn-primary" type="submit">Sign In</button>
+    </form>
+    <p class="muted">Don't have an account? 
+      <a href="/COLLEGE MINI PROJECT/registration.html" class="link">Register</a>
+    </p>
+  </section>
+
+  <script>
+    function togglePassword(){
+      const pw = document.getElementById('login-password');
+      const btn = document.querySelector('.toggle-pw');
+      if(pw.type === 'password'){
+        pw.type = 'text';
+        btn.textContent = 'Hide';
+      }else{
+        pw.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+  </script>
+</body>
+</html>

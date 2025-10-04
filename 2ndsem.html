@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+    />
+    <title>Eduflix</title>
+    <style>
+      /* Video Overlay Styles */
+      .video-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 9999;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(10px);
+      }
+
+      .video-container {
+        position: relative;
+        width: 80%;
+        max-width: 1200px;
+        transition: all 0.3s ease;
+      }
+
+      #mainVideo {
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .video-controls {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .control-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .control-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .speed-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 5px;
+        border-radius: 5px;
+      }
+
+      @media (max-width: 768px) {
+        .video-container {
+          width: 95%;
+        }
+        .video-controls {
+          top: -50px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="video-overlay" id="videoOverlay">
+      <div class="video-container">
+        <video id="mainVideo" controls>
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-controls">
+          <button onclick="toggleFullScreen()" class="control-btn">
+            <i class="fas fa-expand"></i>
+          </button>
+          <select class="speed-control" onchange="changeSpeed(this.value)">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+          <button class="control-btn close-btn" onclick="closeVideo()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <div class="navbar-container">
+        <div class="logo-container">
+          <h1 class="logo">Eduflix</h1>
+        </div>
+        <div class="menu-container">
+          <ul class="menu-list">
+            <li class="menu-list-item active">
+              <a href="./app.html" class="home1">Home</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./1st.html">1st year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./2ndsem.html">2nd year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./3rd sem.html">3rd year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./4th sem.html">4th year</a>
+            </li>
+          </ul>
+        </div>
+        <div class="profile-container">
+          <img class="profile-picture" src="images/profile.jpg" alt="" />
+          <div class="profile-text-container">
+            <span class="profile-text">Profile</span>
+            <i class="fas fa-caret-down"></i>
+          </div>
+          <div class="toggle">
+            <i class="fas fa-moon toggle-icon"></i>
+            <i class="fas fa-sun toggle-icon"></i>
+            <div class="toggle-ball"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <i class="left-menu-icon fas fa-search"></i>
+      <i class="left-menu-icon fas fa-home"></i>
+      <i class="left-menu-icon fas fa-users"></i>
+      <i class="left-menu-icon fas fa-bookmark"></i>
+      <i class="left-menu-icon fas fa-tv"></i>
+      <i class="left-menu-icon fas fa-hourglass-start"></i>
+      <i class="left-menu-icon fas fa-shopping-cart"></i>
+    </div>
+    <div class="container">
+      <div class="content-container">
+        <div
+          class="featured-content"
+          style="
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515),
+              url('images/2yr1.jpg');
+          "
+        >
+          <p class="featured-desc">
+            Third semester in CS engineering is a crucial turning point where
+            students transition from basic programming to core computer science
+            concepts. It introduces essential subjects like Data Structures,
+            Algorithms, Database Management, and Object-Oriented Programming,
+            laying the foundation for advanced topics. Mastering these subjects
+            is vital for coding, problem-solving, and software development..
+          </p>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">THIRD SEMESTER</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/m31.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Discrete Mathematics & Graph theory</span
+                >
+                <p class="movie-list-item-desc">
+                  Numerical solution of ordinary differential equation-Taylor's
+                  series method.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/taylor.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/m32.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Discrete Mathematics & Graph theory</span
+                >
+                <p class="movie-list-item-desc">
+                  Matrices- Linear dependency of vector.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/matrices.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/oop1.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Object Oriented Programming in Java</span
+                >
+                <p class="movie-list-item-desc">
+                  Object Oriented Programming features.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/oop-features.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/oop2.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Object Oriented Programming in Java</span
+                >
+                <p class="movie-list-item-desc">
+                  Inheritance, its importance, types, applications.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/inheritance.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/os1.jpg" alt="" />
+                <span class="movie-list-item-title">Operating system</span>
+                <p class="movie-list-item-desc">
+                  Introduction- Evolution of OS.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/os-intro.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/os2.jpg" alt="" />
+                <span class="movie-list-item-title">Operating system</span>
+                <p class="movie-list-item-desc">
+                  File System- Deadlock & Protection.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/file-system.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title"></h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/acs1.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Computer Architecture & Digital System</span
+                >
+                <p class="movie-list-item-desc">
+                  Motivation for digital system- logic and boolean algebra.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/digital-system.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/acs2.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Computer Architecture & Digital System</span
+                >
+                <p class="movie-list-item-desc">
+                  Basic structure of computer- Functional unit.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/computer-arch.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/it1.jpg" alt="" />
+                <span class="movie-list-item-title">Ethics in IT</span>
+                <p class="movie-list-item-desc">An ethics in IT.</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/ethics.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/it2.jpg" alt="" />
+                <span class="movie-list-item-title">Ethics in IT</span>
+                <p class="movie-list-item-desc">
+                  An impact of information technology on quality of life.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/it-impact.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/uhv1.jpg" alt="" />
+                <span class="movie-list-item-title">Universal Human Value</span>
+                <p class="movie-list-item-desc">Value education.</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/value-education.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/uhv2.jpg" alt="" />
+                <span class="movie-list-item-title">Universal Human Value</span>
+                <p class="movie-list-item-desc">
+                  Basics of ethical human conduct.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/ethics-conduct.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+        <div
+          class="featured-content"
+          style="
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515),
+              url('images/4sem.jpg');
+          "
+        >
+          <p class="featured-desc">
+            Fourth semester in CS engineering is a crucial turning point where
+            students transition from basic programming to core computer science
+            concepts. It introduces essential subjects like Data Structures,
+            Algorithms, Database Management, and Object-Oriented Programming,
+            laying the foundation for advanced topics. Mastering these subjects
+            is vital for coding, problem-solving, and software development
+          </p>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">FOURTH SEMESTER</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/m41.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Discrete Mathematics & Graph theory-2</span
+                >
+                <p class="movie-list-item-desc">
+                  Set theory- relations and function.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/set-theory.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/m42.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Discrete Mathematics & Graph theory-2</span
+                >
+                <p class="movie-list-item-desc">Fuzzy sets and fuzzy logic.</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/fuzzy-logic.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/sp1.jpg" alt="" />
+                <span class="movie-list-item-title">System Programming</span>
+                <p class="movie-list-item-desc">
+                  Macro processor-concepts of macro
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/macro-processor.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/sp2.jpg" alt="" />
+                <span class="movie-list-item-title">System Programming</span>
+                <p class="movie-list-item-desc">Linker and Loader.</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/linker-loader.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/cao1.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Computer Architecture and Organization</span
+                >
+                <p class="movie-list-item-desc">A brief history of computer.</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/computer-history.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/cao2.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Computer Architecture and Organization</span
+                >
+                <p class="movie-list-item-desc">
+                  I/O organization and memory hierarchy.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/io-organization.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title"></h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/ds1.jpg" alt="" />
+                <span class="movie-list-item-title">Data Structure</span>
+                <p class="movie-list-item-desc">
+                  Introduction- concept of data structure.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/data-structures.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/ds2.jpg" alt="" />
+                <span class="movie-list-item-title">Data Structure</span>
+                <p class="movie-list-item-desc">
+                  Simply linked list, implementation of linked list using
+                  static.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/linked-list.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/o1.jpg" alt="" />
+                <span class="movie-list-item-title">Operating system</span>
+                <p class="movie-list-item-desc">
+                  Introduction of operating system.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/os-intro.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/o2.jpg" alt="" />
+                <span class="movie-list-item-title">Operating system</span>
+                <p class="movie-list-item-desc">
+                  Process management & scheduling.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/process-mgmt.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/wt1.jpg" alt="" />
+                <span class="movie-list-item-title">Web Technology</span>
+                <p class="movie-list-item-desc">Style sheets: needs for CSS.</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/css.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/wt2.jpg" alt="" />
+                <span class="movie-list-item-title">Web Technology</span>
+                <p class="movie-list-item-desc">
+                  XML-technology, attribute, tree.
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/2nd sem/xml.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      function playVideo(button) {
+        const videoPath = button.getAttribute("data-video");
+        const videoOverlay = document.getElementById("videoOverlay");
+        const videoPlayer = document.getElementById("mainVideo");
+
+        videoPlayer.src = videoPath;
+        videoOverlay.style.display = "flex";
+        videoPlayer.play();
+      }
+
+      function closeVideo() {
+        const videoOverlay = document.getElementById("videoOverlay");
+        const videoPlayer = document.getElementById("mainVideo");
+
+        videoPlayer.pause();
+        videoOverlay.style.display = "none";
+      }
+
+      function toggleFullScreen() {
+        const videoContainer = document.querySelector(".video-container");
+        if (!document.fullscreenElement) {
+          videoContainer.requestFullscreen().catch((err) => {
+            alert(
+              `Error attempting to enable full-screen mode: ${err.message}`
+            );
+          });
+        } else {
+          document.exitFullscreen();
+        }
+      }
+
+      function changeSpeed(speed) {
+        document.getElementById("mainVideo").playbackRate = speed;
+      }
+
+      document
+        .getElementById("videoOverlay")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeVideo();
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+    />
+    <title>Eduflix</title>
+    <style>
+      .video-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 9999;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(10px);
+      }
+
+      .video-container {
+        position: relative;
+        width: 80%;
+        max-width: 1200px;
+        transition: all 0.3s ease;
+      }
+
+      #mainVideo {
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .video-controls {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .control-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .control-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .speed-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 5px;
+        border-radius: 5px;
+      }
+
+      @media (max-width: 768px) {
+        .video-container {
+          width: 95%;
+        }
+        .video-controls {
+          top: -50px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="video-overlay" id="videoOverlay">
+      <div class="video-container">
+        <video id="mainVideo" controls>
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-controls">
+          <button onclick="toggleFullScreen()" class="control-btn">
+            <i class="fas fa-expand"></i>
+          </button>
+          <select class="speed-control" onchange="changeSpeed(this.value)">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+          <button class="control-btn close-btn" onclick="closeVideo()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <div class="navbar-container">
+        <div class="logo-container">
+          <h1 class="logo">Eduflix</h1>
+        </div>
+        <div class="menu-container">
+          <ul class="menu-list">
+            <li class="menu-list-item active">
+              <a href="./app.html" class="home1">Home</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./1st.html">1st year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./2ndsem.html">2nd year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./3rd sem.html">3rd year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./4th sem.html">4th year</a>
+            </li>
+          </ul>
+        </div>
+        <div class="profile-container">
+          <img class="profile-picture" src="images/profile.jpg" alt="" />
+          <div class="profile-text-container">
+            <span class="profile-text">Profile</span>
+            <i class="fas fa-caret-down"></i>
+          </div>
+          <div class="toggle">
+            <i class="fas fa-moon toggle-icon"></i>
+            <i class="fas fa-sun toggle-icon"></i>
+            <div class="toggle-ball"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <i class="left-menu-icon fas fa-search"></i>
+      <i class="left-menu-icon fas fa-home"></i>
+      <i class="left-menu-icon fas fa-users"></i>
+      <i class="left-menu-icon fas fa-bookmark"></i>
+      <i class="left-menu-icon fas fa-tv"></i>
+      <i class="left-menu-icon fas fa-hourglass-start"></i>
+      <i class="left-menu-icon fas fa-shopping-cart"></i>
+    </div>
+    <div class="container">
+      <div class="content-container">
+        <div
+          class="featured-content"
+          style="
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515),
+              url('images/7sem.jpg');
+          "
+        >
+          <p class="featured-desc">
+            Here, the fourth-year subject videos are available below! 📚💻 In
+            the 7th semester of Computer Engineering, you'll dive into core
+            subjects like Programming Fundamentals, Digital Logic Design,
+            Calculus, Physics, and Introduction to Computing. These subjects
+            build a strong foundation in coding, problem-solving, and hardware
+            basics.
+          </p>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">SEVENTH SEMESTER</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/cns1.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Cryptography and Network Security</span
+                >
+                <p class="movie-list-item-desc">
+                  Need of security in computer network
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/network-security.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/cns2.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Cryptography and Network Security</span
+                >
+                <p class="movie-list-item-desc">
+                  Analysis of cryptographic algorithms
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/crypto-algorithms.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/dl1.jpg" alt="" />
+                <span class="movie-list-item-title">Deep Learning</span>
+                <p class="movie-list-item-desc">Basics of deep learning</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/dl-basics.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/dl2.jpg" alt="" />
+                <span class="movie-list-item-title">Deep Learning</span>
+                <p class="movie-list-item-desc">Recurrent Neural Networks</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/rnn.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/nlp1.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Natural Language Processing</span
+                >
+                <p class="movie-list-item-desc">Introduction to NLP</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/nlp-intro.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/nlp2.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Natural Language Processing</span
+                >
+                <p class="movie-list-item-desc">
+                  Text preprocessing and normalization
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/text-preprocessing.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+
+        <div
+          class="featured-content"
+          style="
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515),
+              url('images/8sem.jpg');
+          "
+        >
+          <p class="featured-desc">
+            Here, the fourth-year subject videos are available below! 📚💻 In
+            the 8th semester of Computer Engineering, you'll dive into advanced
+            subjects and final projects that prepare you for professional
+            challenges. These subjects focus on cutting-edge technologies and
+            real-world applications.
+          </p>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">EIGHTH SEMESTER</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/sn1.jpg" alt="" />
+                <span class="movie-list-item-title">Social Networks</span>
+                <p class="movie-list-item-desc">
+                  Cascading behavior in networks
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/social-networks.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/sn2.jpg" alt="" />
+                <span class="movie-list-item-title">Social Networks</span>
+                <p class="movie-list-item-desc">Small world phenomenon</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/small-world.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/sn3.jpg" alt="" />
+                <span class="movie-list-item-title">Social Networks</span>
+                <p class="movie-list-item-desc">
+                  Power laws and rich-get-richer phenomenon
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/power-laws.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/cc1.jpg" alt="" />
+                <span class="movie-list-item-title">Cloud Computing</span>
+                <p class="movie-list-item-desc">
+                  Introduction to cloud computing
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/cloud-intro.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/cc2.jpg" alt="" />
+                <span class="movie-list-item-title">Cloud Computing</span>
+                <p class="movie-list-item-desc">Cloud computing architecture</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/cloud-architecture.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/cc3.jpg" alt="" />
+                <span class="movie-list-item-title">Cloud Computing</span>
+                <p class="movie-list-item-desc">
+                  Data management in cloud computing
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/4th sem/cloud-data.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      function playVideo(button) {
+        const videoPath = button.getAttribute("data-video");
+        const videoOverlay = document.getElementById("videoOverlay");
+        const videoPlayer = document.getElementById("mainVideo");
+
+        videoPlayer.src = videoPath;
+        videoOverlay.style.display = "flex";
+        videoPlayer.play();
+      }
+
+      function closeVideo() {
+        const videoOverlay = document.getElementById("videoOverlay");
+        const videoPlayer = document.getElementById("mainVideo");
+
+        videoPlayer.pause();
+        videoOverlay.style.display = "none";
+      }
+
+      function toggleFullScreen() {
+        const videoContainer = document.querySelector(".video-container");
+        if (!document.fullscreenElement) {
+          videoContainer.requestFullscreen().catch((err) => {
+            alert(
+              `Error attempting to enable full-screen mode: ${err.message}`
+            );
+          });
+        } else {
+          document.exitFullscreen();
+        }
+      }
+
+      function changeSpeed(speed) {
+        document.getElementById("mainVideo").playbackRate = speed;
+      }
+
+      document
+        .getElementById("videoOverlay")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeVideo();
+        });
+    </script>
+  </body>
+</html>

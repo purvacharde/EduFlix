@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+    />
+    <title>Eduflix</title>
+    <style>
+      .video-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 9999;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(10px);
+      }
+
+      .video-container {
+        position: relative;
+        width: 80%;
+        max-width: 1200px;
+        transition: all 0.3s ease;
+      }
+
+      #mainVideo {
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .video-controls {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .control-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .control-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .speed-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 5px;
+        border-radius: 5px;
+      }
+
+      @media (max-width: 768px) {
+        .video-container {
+          width: 95%;
+        }
+        .video-controls {
+          top: -50px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="video-overlay" id="videoOverlay">
+      <div class="video-container">
+        <video id="mainVideo" controls>
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-controls">
+          <button onclick="toggleFullScreen()" class="control-btn">
+            <i class="fas fa-expand"></i>
+          </button>
+          <select class="speed-control" onchange="changeSpeed(this.value)">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+          <button class="control-btn close-btn" onclick="closeVideo()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <div class="navbar-container">
+        <div class="logo-container">
+          <h1 class="logo">Eduflix</h1>
+        </div>
+        <div class="menu-container">
+          <ul class="menu-list">
+            <li class="menu-list-item active">
+              <a href="./app.html" class="home1">Home</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./1st.html">1st year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./2ndsem.html">2nd year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./3rd sem.html">3rd year</a>
+            </li>
+            <li class="menu-list-item active">
+              <a href="./4th sem.html">4th year</a>
+            </li>
+          </ul>
+        </div>
+        <div class="profile-container">
+          <img class="profile-picture" src="images/profile.jpg" alt="" />
+          <div class="profile-text-container">
+            <span class="profile-text">Profile</span>
+            <i class="fas fa-caret-down"></i>
+          </div>
+          <div class="toggle">
+            <i class="fas fa-moon toggle-icon"></i>
+            <i class="fas fa-sun toggle-icon"></i>
+            <div class="toggle-ball"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <i class="left-menu-icon fas fa-search"></i>
+      <i class="left-menu-icon fas fa-home"></i>
+      <i class="left-menu-icon fas fa-users"></i>
+      <i class="left-menu-icon fas fa-bookmark"></i>
+      <i class="left-menu-icon fas fa-tv"></i>
+      <i class="left-menu-icon fas fa-hourglass-start"></i>
+      <i class="left-menu-icon fas fa-shopping-cart"></i>
+    </div>
+    <div class="container">
+      <div class="content-container">
+        <div
+          class="featured-content"
+          style="
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515),
+              url('images/5sem.jpg');
+          "
+        >
+          <p class="featured-desc">
+            Fifth semester in CS engineering is a crucial turning point where
+            students transition from basic programming to core computer science
+            concepts. It introduces essential subjects like Data Structures,
+            Algorithms, Database Management, and Object-Oriented Programming,
+            laying the foundation for advanced topics. Mastering these subjects
+            is vital for coding, problem-solving, and software development.
+          </p>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">FIFTH SEMESTER</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img
+                  class="movie-list-item-img"
+                  src="images/dbms1.jpg"
+                  alt=""
+                />
+                <span class="movie-list-item-title"
+                  >Database Management System</span
+                >
+                <p class="movie-list-item-desc">
+                  Introduction to Database Systems
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/dbms-intro.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img
+                  class="movie-list-item-img"
+                  src="images/dbms2.jpg"
+                  alt=""
+                />
+                <span class="movie-list-item-title"
+                  >Database Management System</span
+                >
+                <p class="movie-list-item-desc">Relational Data Model</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/relational-model.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img
+                  class="movie-list-item-img"
+                  src="images/dbms3.jpg"
+                  alt=""
+                />
+                <span class="movie-list-item-title"
+                  >Database Management System</span
+                >
+                <p class="movie-list-item-desc">SQL and PL/SQL</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/sql-plsql.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/cg1.jpg" alt="" />
+                <span class="movie-list-item-title">Computer Graphics</span>
+                <p class="movie-list-item-desc">Window and Clipping</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/clipping.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/cg2.jpg" alt="" />
+                <span class="movie-list-item-title">Computer Graphics</span>
+                <p class="movie-list-item-desc">2D Transformations</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/2d-transformations.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/jp1.jpg" alt="" />
+                <span class="movie-list-item-title">Java Programming</span>
+                <p class="movie-list-item-desc">
+                  Java Basics and JVM Architecture
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/java-basics.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title"></h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/jp2.jpg" alt="" />
+                <span class="movie-list-item-title">Java Programming</span>
+                <p class="movie-list-item-desc">Object Oriented Programming</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/oop-java.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/jp2.jpg" alt="" />
+                <span class="movie-list-item-title">Java Programming</span>
+                <p class="movie-list-item-desc">Advanced OOP Concepts</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/advanced-oop.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/ai1.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Artificial Intelligence</span
+                >
+                <p class="movie-list-item-desc">Problem Solving Approaches</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/ai-problemsolving.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/ai2.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Artificial Intelligence</span
+                >
+                <p class="movie-list-item-desc">First Order Predicate Logic</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/predicate-logic.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/etc1.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Effective Technical Communication</span
+                >
+                <p class="movie-list-item-desc">
+                  Common Errors and Sentence Transformation
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/communication-errors.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/etc2.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Effective Technical Communication</span
+                >
+                <p class="movie-list-item-desc">Technical Writing Features</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/technical-writing.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+        <div
+          class="featured-content"
+          style="
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515),
+              url('images/6sem.jpg');
+          "
+        >
+          <p class="featured-desc">
+            Sixth semester in CS engineering is a crucial turning point where
+            students transition from basic programming to core computer science
+            concepts. It introduces essential subjects like Data Structures,
+            Algorithms, Database Management, and Object-Oriented Programming,
+            laying the foundation for advanced topics. Mastering these subjects
+            is vital for coding, problem-solving, and software development.
+          </p>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title">SIXTH SEMESTER</h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/daa1.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Design Algorithm and Analysis</span
+                >
+                <p class="movie-list-item-desc">Introduction to Algorithms</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/algorithms-intro.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/daa2.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Design Algorithm and Analysis</span
+                >
+                <p class="movie-list-item-desc">Divide and Conquer Method</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/divide-conquer.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/daa3.jpg" alt="" />
+                <span class="movie-list-item-title"
+                  >Design Algorithm and Analysis</span
+                >
+                <p class="movie-list-item-desc">Dynamic Programming</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/dynamic-programming.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/tcp1.jpg" alt="" />
+                <span class="movie-list-item-title">TCP/IP</span>
+                <p class="movie-list-item-desc">
+                  Network Architecture Standards
+                </p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/network-architecture.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/tcp2.jpg" alt="" />
+                <span class="movie-list-item-title">TCP/IP</span>
+                <p class="movie-list-item-desc">CIDR Subnetting</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/cidr-subnetting.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/tcp3.jpg" alt="" />
+                <span class="movie-list-item-title">TCP/IP</span>
+                <p class="movie-list-item-desc">IPv6 Address Format</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/ipv6.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+        <div class="movie-list-container">
+          <h1 class="movie-list-title"></h1>
+          <div class="movie-list-wrapper">
+            <div class="movie-list">
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/sc1.jpg" alt="" />
+                <span class="movie-list-item-title">Soft Computing</span>
+                <p class="movie-list-item-desc">Artificial Neural Networks</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/neural-networks.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/sc2.jpg" alt="" />
+                <span class="movie-list-item-title">Soft Computing</span>
+                <p class="movie-list-item-desc">Genetic Algorithms</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/genetic-algorithms.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/sc3.jpg" alt="" />
+                <span class="movie-list-item-title">Soft Computing</span>
+                <p class="movie-list-item-desc">Ant Colony Optimization</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/ant-colony.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/ml1.jpg" alt="" />
+                <span class="movie-list-item-title">Machine Learning</span>
+                <p class="movie-list-item-desc">Introduction to ML</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/ml-intro.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/ml2.jpg" alt="" />
+                <span class="movie-list-item-title">Machine Learning</span>
+                <p class="movie-list-item-desc">Types of ML</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/ml-types.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+              <div class="movie-list-item">
+                <img class="movie-list-item-img" src="images/ml3.jpg" alt="" />
+                <span class="movie-list-item-title">Machine Learning</span>
+                <p class="movie-list-item-desc">Clustering Approaches</p>
+                <button
+                  class="movie-list-item-button"
+                  data-video="videos/3rd sem/clustering.mp4"
+                  onclick="playVideo(this)"
+                >
+                  Watch
+                </button>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      function playVideo(button) {
+        const videoPath = button.getAttribute("data-video");
+        const videoOverlay = document.getElementById("videoOverlay");
+        const videoPlayer = document.getElementById("mainVideo");
+
+        videoPlayer.src = videoPath;
+        videoOverlay.style.display = "flex";
+        videoPlayer.play();
+      }
+
+      function closeVideo() {
+        const videoOverlay = document.getElementById("videoOverlay");
+        const videoPlayer = document.getElementById("mainVideo");
+
+        videoPlayer.pause();
+        videoOverlay.style.display = "none";
+      }
+
+      function toggleFullScreen() {
+        const videoContainer = document.querySelector(".video-container");
+        if (!document.fullscreenElement) {
+          videoContainer.requestFullscreen().catch((err) => {
+            alert(
+              `Error attempting to enable full-screen mode: ${err.message}`
+            );
+          });
+        } else {
+          document.exitFullscreen();
+        }
+      }
+
+      function changeSpeed(speed) {
+        document.getElementById("mainVideo").playbackRate = speed;
+      }
+
+      document
+        .getElementById("videoOverlay")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeVideo();
+        });
+    </script>
+  </body>
+</html>
